@@ -109,13 +109,9 @@ export default function PostsFeed() {
           </div>
 
           <p>{post.body}</p>
-        {post.media && (
+       {post.media && (
   <img
-    src={
-      post.media.startsWith("http")
-        ? post.media
-        : `${BACKEND_URL}${post.media}`
-    }
+    src={`${BACKEND_URL}${post.media}`}
     className={styles.postImage}
     alt="Post"
   />
