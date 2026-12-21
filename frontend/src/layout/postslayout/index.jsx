@@ -109,8 +109,17 @@ export default function PostsFeed() {
           </div>
 
           <p>{post.body}</p>
-          {post.media && <img src={post.media} className={styles.postImage} />}
-
+        {post.media && (
+  <img
+    src={
+      post.media.startsWith("http")
+        ? post.media
+        : `${BACKEND_URL}${post.media}`
+    }
+    className={styles.postImage}
+    alt="Post"
+  />
+)}
           <div className={styles.footerRow}>
             <button onClick={() => handleLike(post._id)}>👍 {likesCount[post._id] || 0}</button>
             <button onClick={() => handleDislike(post._id)}>👎</button>
