@@ -50,7 +50,7 @@ export default function Dashboard() {
       addPost({
         _id: data._id,
         body: data.body,
-        media: data.media ? `/images/posts/${data.media}` : null,
+        media: data.media ? `/public/images/posts/${data.media}` : null,
         userid: {
           name: data.author,
           profilepicture: user.profilepicture,
