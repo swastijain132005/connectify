@@ -19,7 +19,7 @@ export const createpost = async (req, res) => {
       userid: user.id,
       body: req.body.body,
       author: profile.name,
-      media: req.file ? `http://localhost:5000/public/images/posts/${req.file.filename}`: "",
+      media: req.file ? `/public/images/posts/${req.file.filename}`: "",
       filetype: req.file ? req.file.mimetype.split("/")[1] : "",
       likes: 0,
       active: true,
