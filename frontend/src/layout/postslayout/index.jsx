@@ -107,16 +107,20 @@ export default function PostsFeed() {
               <p>{new Date(post.createdAt).toLocaleString()}</p>
             </div>
           </div>
-
-          <p>{post.body}</p>
-       {post.media && (
+          {post.media && (
   <img
-    src={`${BACKEND_URL}${post.media}`}
+    src={
+      post.media.startsWith("http")
+        ? post.media
+        : `${BACKEND_URL}${post.media}`
+    }
     className={styles.postImage}
     alt="Post"
   />
 )}
-          <div className={styles.footerRow}>
+
+          <p>{post.body}</p>
+             <div className={styles.footerRow}>
             <button onClick={() => handleLike(post._id)}>👍 {likesCount[post._id] || 0}</button>
             <button onClick={() => handleDislike(post._id)}>👎</button>
             <button onClick={() => setOpenModal(post._id)}>💬 {post.comments?.length || 0}</button>
