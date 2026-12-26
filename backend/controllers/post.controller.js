@@ -172,41 +172,100 @@ console.log("User:", user);
 // ------------------------------
 // INCREMENT LIKES (Anyone can like)
 // ------------------------------
+
 export const incrementLikes = async (req, res) => {
   try {
     const { id } = req.body;
+    const userId = req.user.id;
 
-    const post = await Post.findById(id);
-    if (!post) return res.status(400).json({ message: "Post not found" });
+    const post = await Post.findOneAndUpdate(
+      {
+        _id: id,
+        likedBy: { $ne: userId }
+      },
+      {
+        $addToSet: { likedBy: userId },
+        $inc: { likes: 1 }
+      },
+      {
+        new: true
+      }
+    );
 
-    post.likes++;
-    await post.save();
+    if (!post) {
+      const exists = await Post.exists({ _id: id });
 
-    return res.status(200).json({ message: "Likes incremented",post });
+      if (!exists) {
+        return res.status(404).json({
+          message: "Post not found"
+        });
+      }
+
+      return res.status(409).json({
+        message: "You have already liked this post"
+      });
+    }
+
+    return res.status(200).json({
+      message: "Post liked successfully",
+      post
+    });
 
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({
+      message: error.message
+    });
   }
 };
+
 
 
 // ------------------------------
 // DECREMENT LIKES
 // ------------------------------
+
 export const decrementLikes = async (req, res) => {
   try {
     const { id } = req.body;
+    const userId = req.user.id;
 
-    const post = await Post.findById(id);
-    if (!post) return res.status(400).json({ message: "Post not found" });
+    const post = await Post.findOneAndUpdate(
+      {
+        _id: id,
+        likedBy: userId
+      },
+      {
+        $pull: { likedBy: userId },
+        $inc: { likes: -1 }
+      },
+      {
+        new: true
+      }
+    );
 
-    if (post.likes > 0) post.likes--;
-    await post.save();
+    if (!post) {
+      const exists = await Post.exists({ _id: id });
 
-    return res.status(200).json({ message: "Likes decremented" ,post});
+      if (!exists) {
+        return res.status(404).json({
+          message: "Post not found"
+        });
+      }
+
+      return res.status(409).json({
+        message: "You have not liked this post"
+      });
+    }
+
+    return res.status(200).json({
+      message: "Post unliked successfully",
+      post
+    });
 
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({
+      message: error.message
+    });
   }
 };
 
