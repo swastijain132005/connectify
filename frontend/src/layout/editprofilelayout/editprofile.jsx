@@ -35,7 +35,7 @@ export default function EditProfileModal({ profile, onClose, onSave }) {
       const payload = {
         ...formData,
         skills: formData.skills
-          .split(",")
+          .split(",") // from here the string with commas will get converted into an array
           .map((s) => s.trim())
           .filter(Boolean),
       };
